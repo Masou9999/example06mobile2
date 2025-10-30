@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/thiennhien"
+    tools:context=".EmployeeActivity">
+
+    <!-- Phần nội dung có thể cuộn -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="0"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <!-- Nút Exit -->
+            <Button
+                android:id="@+id/buttonExit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Exit"
+                android:layout_marginTop="40dp"
+                android:textSize="20dp"
+                android:layout_gravity="end" />
+
+            <!-- Tiêu đề -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Employee"
+                android:textSize="40dp"
+                android:textColor="@color/white"
+                android:layout_gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Hàng đầu: Hình + các trường nhập -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <!-- Cột trái: Ảnh + nút New Image -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
+
+                    <ImageView
+                        android:id="@+id/imageEmployee"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
+                        android:src="@drawable/employee"
+                        android:layout_marginBottom="6dp" />
+
+                    <Button
+                        android:id="@+id/buttonNewImage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="New Image"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="6dp" />
+                </LinearLayout>
+
+                <!-- Cột phải: Các trường nhập -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <EditText
+                        android:id="@+id/edittext_Code"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/edittext_bg"
+                        android:hint="Enter code"
+                        android:minHeight="48dp"
+                        android:padding="10dp"
+                        android:textColor="#808080"
+                        android:textSize="18sp" />
+
+                    <EditText
+                        android:id="@+id/edittext_Name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/edittext_bg"
+                        android:hint="Enter name"
+                        android:minHeight="48dp"
+                        android:padding="10dp"
+                        android:textColor="#808080"
+                        android:textSize="18sp" />
+
+                    <!-- Giới tính -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:text="Gender:"
+                            android:textColor="@color/white"
+                            android:textSize="18sp" />
+
+                        <RadioGroup
+                            android:id="@+id/radioGroupGender"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:background="@drawable/edittext_bg"
+                            android:padding="4dp">
+
+                            <RadioButton
+                                android:id="@+id/radioMale"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Male"
+                                android:textColor="#FF8C00"
+                                android:textSize="16sp" />
+
+                            <RadioButton
+                                android:id="@+id/radioFemale"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Female"
+                                android:textColor="#FF8C00"
+                                android:textSize="16sp"
+                                android:layout_marginStart="16dp" />
+                        </RadioGroup>
+                    </LinearLayout>
+
+                    <!-- Số điện thoại -->
+                    <EditText
+                        android:id="@+id/edittext_enterphone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/edittext_bg"
+                        android:hint="Enter phone number"
+                        android:inputType="phone"
+                        android:minHeight="48dp"
+                        android:padding="10dp"
+                        android:textColor="#808080"
+                        android:textSize="18sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Ngày sinh -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Birthday:"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="8dp" />
+
+                <EditText
+                    android:id="@+id/edittext_Birthday"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/edittext_bg"
+                    android:hint="Select date"
+                    android:inputType="date"
+                    android:minHeight="48dp"
+                    android:padding="10dp"
+                    android:textColor="#808080"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/button_getdate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Get Date"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp" />
+            </LinearLayout>
+
+            <!-- Địa chỉ -->
+            <EditText
+                android:id="@+id/edittext_Address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter address"
+                android:background="@drawable/edittext_bg"
+                android:textColor="#808080"
+                android:textSize="18sp"
+                android:padding="12dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Department -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Choose Depart:"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="12dp" />
+
+                <Spinner
+                    android:id="@+id/spinner_department"
+                    android:layout_width="230dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/edittext_bg" />
+            </LinearLayout>
+
+            <!-- Các nút chức năng -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:gravity="center">
+
+                <Button
+                    android:id="@+id/buttonDepSelect"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Select" />
+
+                <Button
+                    android:id="@+id/buttonDepInsert"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Insert" />
+
+                <Button
+                    android:id="@+id/buttonDepDelete"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Delete" />
+
+                <Button
+                    android:id="@+id/buttonDepUpdate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Update" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ListView chiếm toàn bộ phần còn lại -->
+    <ListView
+        android:id="@+id/listView_item"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"
+        android:listSelector="@drawable/list_selector" />
+</LinearLayout>

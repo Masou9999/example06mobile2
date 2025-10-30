@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">example06-mobile2</string>
+    <string-array name="departments">
+        <item>Công nghệ thông tin</item>
+        <item>Kế toán</item>
+        <item>Nhân sự</item>
+        <item>Kinh doanh</item>
+    </string-array>
+</resources>
